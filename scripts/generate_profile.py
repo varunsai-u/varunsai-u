@@ -21,11 +21,9 @@ ASSETS_DIR = ROOT / "assets"
 USERNAME = os.environ.get("GITHUB_USERNAME", "varunsai-u")
 FULL_NAME = "Varun Sai Upputuri"
 ROLE_TITLE = "Full Stack Developer"
-ABOUT_LINES = [
-    "Python Full-Stack Developer skilled in Python, FastAPI, HTML5, CSS3, JavaScript, and SQL.",
-    "Solved 250+ LeetCode problems in Python and builds backend APIs, PostgreSQL databases,",
-    "and responsive web applications.",
-]
+TAGLINE_1 = "Python Full-Stack Developer skilled in Python, FastAPI, HTML5, CSS3, JavaScript, and SQL."
+TAGLINE_2 = "Solved 250+ LeetCode problems in Python and builds backend APIs, PostgreSQL databases,"
+TAGLINE_3 = "and responsive web applications."
 LOCATION_LABEL = "Hyderabad, India"
 HYD_LAT = 17.3850
 HYD_LON = 78.4867
@@ -240,17 +238,17 @@ def fetch_live_data(now_ist: dt.datetime) -> dict[str, Any]:
     return data
 
 
-def layout_pixel_chars(text: str, cx: float, y: float, px: int, align: str = "center") -> list[tuple[float, str, int]]:
+def layout_pixel_chars(text: str, x: float, y: float, px: int, align: str = "center") -> list[tuple[float, str, int]]:
     upper = text.upper()
     glyphs = [PIXEL_FONT.get(ch, PIXEL_FONT[" "]) for ch in upper]
     gap = 1
     total_cols = sum(len(g[0]) for g in glyphs) + gap * max(0, len(glyphs) - 1)
     if align == "center":
-        start_x = cx - (total_cols * px) / 2
+        start_x = x - (total_cols * px) / 2
     elif align == "left":
-        start_x = cx
+        start_x = x
     else:
-        start_x = cx - total_cols * px
+        start_x = x - total_cols * px
     positions: list[tuple[float, str, int]] = []
     cur_col = 0
     for ch, g in zip(upper, glyphs):
@@ -258,6 +256,13 @@ def layout_pixel_chars(text: str, cx: float, y: float, px: int, align: str = "ce
         positions.append((start_x + cur_col * px, ch, w_cols))
         cur_col += w_cols + gap
     return positions
+
+
+def text_pixel_width(text: str, px: int = 2) -> int:
+    upper = text.upper()
+    glyphs = [PIXEL_FONT.get(ch, PIXEL_FONT[" "]) for ch in upper]
+    total_cols = sum(len(g[0]) for g in glyphs) + max(0, len(glyphs) - 1)
+    return total_cols * px
 
 
 def render_pixel_text(
@@ -268,7 +273,7 @@ def render_pixel_text(
     color: str = "#3fb950",
     align: str = "left",
 ) -> str:
-    """Render static pixelated text using 5x7 bitmap rectangles."""
+    """Render pixelated text using 5x7 bitmap rectangles."""
     rects: list[str] = []
     for char_x, ch, _ in layout_pixel_chars(text, x, y, px, align=align):
         g = PIXEL_FONT.get(ch, PIXEL_FONT[" "])
@@ -620,41 +625,39 @@ def render_pixel_studio(data: dict[str, Any], now_ist: dt.datetime) -> str:
 
 
 def render_about_card(data: dict[str, Any]) -> str:
-    """Render > ABOUT card (pixelated heading, updated bio, pixelated stats section)."""
+    """Render > ABOUT card (pixel heading, updated bio, no avatar) and pixelated stats section."""
     meta_line = (
         f"{LOCATION_LABEL} · {data['followers']} followers · "
         f"{data['public_repos']} repositories · ★ {data['total_stars']} stars"
     )
-    about_header = render_pixel_text("> ABOUT", x=28, y=22, px=2, color="#3fb950", align="left")
-    about_texts = "\n  ".join(
-        f'<text x="28" y="{94 + i * 20}" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif" font-size="13.5">{html.escape(line)}</text>'
-        for i, line in enumerate(ABOUT_LINES)
-    )
+    about_heading = render_pixel_text("> ABOUT", x=28, y=20, px=2, color="#3fb950", align="left")
 
     stats = [
-        (str(data["commits_count"]), "COMMITS", 36),
-        (str(data["prs_count"]), "PULL REQUESTS", 246),
-        (str(data["total_stars"]), "STARS", 456),
-        (f"{data['best_streak']}D", "BEST STREAK", 666),
+        (str(data["commits_count"]), "COMMITS", 32),
+        (str(data["prs_count"]), "PULL REQUESTS", 224),
+        (str(data["total_stars"]), "STARS", 462),
+        (f"{data['best_streak']}D", "BEST STREAK", 648),
     ]
     stat_items = []
     for val, label, x in stats:
-        val_pixels = render_pixel_text(val, x=x, y=214, px=3, color="#f0f6fc", align="left")
-        label_pixels = render_pixel_text(label, x=x, y=248, px=2, color="#8b949e", align="left")
-        stat_items.append(f"{val_pixels}\n    {label_pixels}")
+        val_px = render_pixel_text(val, x=x, y=214, px=3, color="#f0f6fc", align="left")
+        lbl_px = render_pixel_text(label, x=x, y=248, px=2, color="#8b949e", align="left")
+        stat_items.append(f"{val_px}\n    {lbl_px}")
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 284" width="840" height="284" role="img" aria-label="About {html.escape(FULL_NAME)} and GitHub Stats">
-  <!-- About Card -->
-  <rect x="1" y="1" width="838" height="176" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 286" width="840" height="286" role="img" aria-label="About {html.escape(FULL_NAME)} and GitHub Stats">
+  <!-- About Card (Full Width, No Profile Image) -->
+  <rect x="1" y="1" width="838" height="178" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
   <g shape-rendering="crispEdges">
-    {about_header}
+    {about_heading}
   </g>
   <text x="28" y="66" fill="#f0f6fc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700">{html.escape(FULL_NAME)}</text>
-  {about_texts}
-  <text x="28" y="158" fill="#8b949e" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5">{html.escape(meta_line)}</text>
+  <text x="28" y="92" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">{html.escape(TAGLINE_1)}</text>
+  <text x="28" y="112" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">{html.escape(TAGLINE_2)}</text>
+  <text x="28" y="132" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">{html.escape(TAGLINE_3)}</text>
+  <text x="28" y="159" fill="#8b949e" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5">{html.escape(meta_line)}</text>
 
-  <!-- Pixelated Stats Card -->
-  <rect x="1" y="192" width="838" height="90" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
+  <!-- Pixelated Stats Section -->
+  <rect x="1" y="194" width="838" height="90" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
   <g shape-rendering="crispEdges">
     {''.join(stat_items)}
   </g>
@@ -662,11 +665,13 @@ def render_about_card(data: dict[str, Any]) -> str:
 """
 
 
-def render_section_header(title: str, line_x1: int) -> str:
-    header_pixels = render_pixel_text(f"> {title}", x=2, y=9, px=2, color="#3fb950", align="left")
+def render_section_header(title: str) -> str:
+    label = f"> {title}"
+    heading_px = render_pixel_text(label, x=2, y=9, px=2, color="#3fb950", align="left")
+    line_x1 = 2 + text_pixel_width(label, px=2) + 16
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 34" width="840" height="34" role="img" aria-label="{html.escape(title)}">
   <g shape-rendering="crispEdges">
-    {header_pixels}
+    {heading_px}
   </g>
   <line x1="{line_x1}" y1="16" x2="838" y2="16" stroke="#222933" stroke-width="1.5" stroke-dasharray="4 4" />
 </svg>
@@ -748,8 +753,8 @@ def main() -> None:
 
     (ASSETS_DIR / "pixel-studio.svg").write_text(render_pixel_studio(data, now_ist), encoding="utf-8")
     (ASSETS_DIR / "about-card.svg").write_text(render_about_card(data), encoding="utf-8")
-    (ASSETS_DIR / "skills-header.svg").write_text(render_section_header("SKILLS", 110), encoding="utf-8")
-    (ASSETS_DIR / "connect-header.svg").write_text(render_section_header("CONNECT", 122), encoding="utf-8")
+    (ASSETS_DIR / "skills-header.svg").write_text(render_section_header("SKILLS"), encoding="utf-8")
+    (ASSETS_DIR / "connect-header.svg").write_text(render_section_header("CONNECT"), encoding="utf-8")
     (ROOT / "README.md").write_text(render_readme(), encoding="utf-8")
     print(f"Generated README.md and SVG assets in {ASSETS_DIR} (weather={data['weather']})")
 

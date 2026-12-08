@@ -89,5 +89,5 @@
     <rect x="86.0" y="21.0" width="2" height="2" fill="#3fb950" />
     <rect x="88.0" y="21.0" width="2" height="2" fill="#3fb950" />
   </g>
-  <line x1="110" y1="16" x2="838" y2="16" stroke="#222933" stroke-width="1.5" stroke-dasharray="4 4" />
+  <line x1="108" y1="16" x2="838" y2="16" stroke="#222933" stroke-width="1.5" stroke-dasharray="4 4" />
 </svg>

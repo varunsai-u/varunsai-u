@@ -194,8 +194,8 @@
     <circle cx="720" cy="98" r="1.5" fill="#2b2218" />
     <circle cx="704" cy="114" r="1.5" fill="#2b2218" />
     <circle cx="688" cy="98" r="1.5" fill="#2b2218" />
-    <line x1="704" y1="98" x2="704" y2="87" stroke="#1f2430" stroke-width="2.5" stroke-linecap="round" transform="rotate(344.0 704 98)" />
-    <line x1="704" y1="98" x2="704" y2="82" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" transform="rotate(168.0 704 98)" />
+    <line x1="704" y1="98" x2="704" y2="87" stroke="#1f2430" stroke-width="2.5" stroke-linecap="round" transform="rotate(345.5 704 98)" />
+    <line x1="704" y1="98" x2="704" y2="82" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" transform="rotate(186.0 704 98)" />
     <circle cx="704" cy="98" r="2.2" fill="#1f2430" />
   </g>
 
