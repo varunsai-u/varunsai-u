@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" width="840" height="220" role="img" aria-label="Varun Sai Upputuri — Python Full-Stack Developer">
+  <defs>
+    <linearGradient id="bg-grad-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C1020" />
+      <stop offset="100%" stop-color="#11172E" />
+    </linearGradient>
+    <radialGradient id="glow-indigo-dark" cx="18%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-teal-dark" cx="88%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dots-dark" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262E52" />
+    </pattern>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="1" y="1" width="838" height="218" rx="16" fill="url(#bg-grad-dark)" stroke="#262E52" stroke-width="1.5" />
+  <rect x="1" y="1" width="838" height="218" rx="16" fill="url(#glow-indigo-dark)" />
+  <rect x="1" y="1" width="838" height="218" rx="16" fill="url(#glow-teal-dark)" />
+  <rect x="480" y="16" width="340" height="188" rx="12" fill="url(#dots-dark)" opacity="0.65" />
+
+  <!-- Top eyebrow pill -->
+  <rect x="44" y="32" width="286" height="26" rx="13" fill="#151B33" stroke="#262E52" stroke-width="1" />
+  <circle cx="60" cy="45" r="4" fill="#5EEAD4" />
+  <text x="72" y="49" fill="#A8B0D0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">HYDERABAD · OPEN TO FULL-STACK ROLES</text>
+
+  <!-- Main identity -->
+  <text x="44" y="102" fill="#EEF0FA" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-0.6">Varun Sai Upputuri</text>
+  <text x="44" y="132" fill="#A8B0D0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="500">
+    <tspan fill="#818CF8" font-weight="600">Python Full-Stack Developer</tspan>
+    <tspan fill="#4B5584">  ·  </tspan>
+    <tspan>FastAPI · PostgreSQL · AI Agents</tspan>
+  </text>
+
+  <!-- Bottom highlight chips -->
+  <rect x="44" y="158" width="94" height="28" rx="7" fill="#222B55" stroke="#364178" stroke-width="1" />
+  <text x="91" y="176" text-anchor="middle" fill="#EEF0FA" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Varun<tspan fill="#818CF8">.dev</tspan></text>
+
+  <rect x="148" y="158" width="164" height="28" rx="7" fill="#151B33" stroke="#262E52" stroke-width="1" />
+  <text x="230" y="176" text-anchor="middle" fill="#C7CCFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">250+ LeetCode · Python</text>
+
+  <rect x="322" y="158" width="132" height="28" rx="7" fill="#151B33" stroke="#262E52" stroke-width="1" />
+  <text x="388" y="176" text-anchor="middle" fill="#5EEAD4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">B.Tech CSE · 8.9</text>
+
+  <!-- Right minimalist code card -->
+  <rect x="540" y="30" width="256" height="160" rx="12" fill="#151B33" stroke="#262E52" stroke-width="1.2" />
+  <line x1="540" y1="58" x2="796" y2="58" stroke="#262E52" stroke-width="1" />
+  <circle cx="558" cy="44" r="4" fill="#F59E0B" opacity="0.85" />
+  <circle cx="572" cy="44" r="4" fill="#818CF8" opacity="0.85" />
+  <circle cx="586" cy="44" r="4" fill="#5EEAD4" opacity="0.85" />
+  <text x="780" y="48" text-anchor="end" fill="#6F78A0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">profile.py</text>
+
+  <text x="558" y="81" fill="#A8B0D0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5">
+    <tspan fill="#818CF8">stack</tspan><tspan fill="#EEF0FA"> = {</tspan>
+  </text>
+  <text x="558" y="101" fill="#A8B0D0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5">
+    <tspan>  "backend": </tspan><tspan fill="#5EEAD4">"FastAPI"</tspan><tspan>,</tspan>
+  </text>
+  <text x="558" y="121" fill="#A8B0D0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5">
+    <tspan>  "data":    </tspan><tspan fill="#5EEAD4">"PostgreSQL"</tspan><tspan>,</tspan>
+  </text>
+  <text x="558" y="141" fill="#A8B0D0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5">
+    <tspan>  "ai":      </tspan><tspan fill="#F59E0B">"Gemini + Qdrant"</tspan><tspan>,</tspan>
+  </text>
+  <text x="558" y="161" fill="#A8B0D0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5">
+    <tspan>  "ui":      </tspan><tspan fill="#C7CCFF">"React · HTML/CSS"</tspan>
+  </text>
+  <text x="558" y="179" fill="#EEF0FA" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5">}</text>
+</svg>
