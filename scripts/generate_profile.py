@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Generate 100% pixelated Pixel Studio & Showcase GitHub Profile README assets.
+"""Generate Pixel Studio & Showcase GitHub Profile README assets.
 
 Uses only Python standard library so it runs both locally and inside
-GitHub Actions without external dependencies. Every visible letter and word
-is rendered as crisp pixel-bitmap SVG geometry (zero non-pixel font fallback).
+GitHub Actions without external dependencies.
 """
 
 from __future__ import annotations
@@ -22,14 +21,14 @@ ASSETS_DIR = ROOT / "assets"
 USERNAME = os.environ.get("GITHUB_USERNAME", "varunsai-u")
 FULL_NAME = "Varun Sai Upputuri"
 ROLE_TITLE = "Full Stack Developer"
-TAGLINE_1 = "Python Full-Stack Developer | FastAPI | PostgreSQL | React"
-TAGLINE_2 = "Building backend APIs, clean web UIs & AI-powered applications"
+TAGLINE_1 = "Python Full-Stack Developer | Python, FastAPI, PostgreSQL, JavaScript & React"
+TAGLINE_2 = "Building backend APIs, clean web UIs, and AI-powered applications."
 LOCATION_LABEL = "Hyderabad, India"
 HYD_LAT = 17.3850
 HYD_LON = 78.4867
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
-# 5x7 crisp pixel bitmap font
+# 5x7 crisp pixel bitmap font for the animated wall marquee
 PIXEL_FONT: dict[str, list[str]] = {
     "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
     "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
@@ -57,64 +56,7 @@ PIXEL_FONT: dict[str, list[str]] = {
     "X": ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
     "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
     "Z": ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
-    "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
-    "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
-    "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
-    "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
-    "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
-    "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
-    "6": ["01110", "10000", "10000", "11110", "10001", "10001", "01110"],
-    "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
-    "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
-    "9": ["01110", "10001", "10001", "01111", "00001", "00001", "01110"],
-    ">": ["10000", "01000", "00100", "00010", "00100", "01000", "10000"],
-    "<": ["00010", "00100", "01000", "10000", "01000", "00100", "00010"],
-    "+": ["00000", "00100", "00100", "11111", "00100", "00100", "00000"],
-    "-": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
-    "_": ["00000", "00000", "00000", "00000", "00000", "00000", "11111"],
-    ".": ["00000", "00000", "00000", "00000", "00000", "01100", "01100"],
-    ",": ["00000", "00000", "00000", "00000", "00110", "00100", "01000"],
-    "|": ["00100", "00100", "00100", "00100", "00100", "00100", "00100"],
-    "&": ["01100", "10010", "10100", "01000", "10101", "10010", "01101"],
-    "·": ["00000", "00000", "00000", "00100", "00000", "00000", "00000"],
-    ":": ["00000", "01100", "01100", "00000", "01100", "01100", "00000"],
-    "/": ["00001", "00010", "00010", "00100", "01000", "01000", "10000"],
-    "$": ["00100", "01111", "10100", "01110", "00101", "11110", "00100"],
     " ": ["000", "000", "000", "000", "000", "000", "000"],
-}
-
-# Compact 3x5 pixel font for small category labels
-PIXEL_FONT_3X5: dict[str, list[str]] = {
-    "A": ["010", "101", "111", "101", "101"],
-    "B": ["110", "101", "110", "101", "110"],
-    "C": ["011", "100", "100", "100", "011"],
-    "D": ["110", "101", "101", "101", "110"],
-    "E": ["111", "100", "110", "100", "111"],
-    "F": ["111", "100", "110", "100", "100"],
-    "G": ["011", "100", "101", "101", "011"],
-    "H": ["101", "101", "111", "101", "101"],
-    "I": ["111", "010", "010", "010", "111"],
-    "J": ["001", "001", "001", "101", "010"],
-    "K": ["101", "101", "110", "101", "101"],
-    "L": ["100", "100", "100", "100", "111"],
-    "M": ["101", "111", "111", "101", "101"],
-    "N": ["111", "101", "101", "101", "101"],
-    "O": ["111", "101", "101", "101", "111"],
-    "P": ["111", "101", "111", "100", "100"],
-    "Q": ["111", "101", "101", "111", "001"],
-    "R": ["110", "101", "110", "101", "101"],
-    "S": ["011", "100", "010", "001", "110"],
-    "T": ["111", "010", "010", "010", "010"],
-    "U": ["101", "101", "101", "101", "111"],
-    "V": ["101", "101", "101", "101", "010"],
-    "W": ["101", "101", "111", "111", "101"],
-    "X": ["101", "101", "010", "101", "101"],
-    "Y": ["101", "101", "010", "010", "010"],
-    "Z": ["111", "001", "010", "100", "111"],
-    "&": ["010", "101", "010", "101", "011"],
-    ",": ["000", "000", "000", "010", "100"],
-    ">": ["100", "010", "001", "010", "100"],
-    " ": ["00", "00", "00", "00", "00"],
 }
 
 LANG_COLORS: dict[str, str] = {
@@ -138,272 +80,16 @@ DEFAULT_DATA: dict[str, Any] = {
     "best_streak": 2,
     "weather": "clear_night",
     "commits": [
-        "portfolio: Add JavaScript skill",
+        "portfolio: Add JavaScript skill, updated projects",
         "git-test: Initial commit",
         "nxtwave: Initial commit",
         "portfolio: updated resume 3",
-        "portfolio: second resume",
+        "portfolio: second resume update",
         "portfolio: updated resume",
-        "carepulse: AI priority score",
-        "varunsai-u: Pixel Studio",
+        "carepulse: Add AI priority scoring",
+        "varunsai-u: Add Pixel Studio profile",
     ],
     "languages": ["Python", "JavaScript", "HTML", "CSS", "PHP", "SQL"],
-}
-
-# 8x8 pixel-art icons for skill tags (1.5px or 2px pixel blocks -> 16x16 icon!)
-SKILL_CATEGORIES: list[tuple[str, list[tuple[str, str, str]]]] = [
-    (
-        "LANGUAGES",
-        [
-            ("PYTHON", "#FFD43B", "python"),
-            ("SQL", "#5EEAD4", "db"),
-            ("JAVASCRIPT", "#F7DF1E", "js"),
-            ("HTML5", "#E34F26", "code"),
-            ("CSS3", "#38BDF8", "grid"),
-        ],
-    ),
-    (
-        "BACKEND & DATABASES",
-        [
-            ("FASTAPI", "#10B981", "bolt"),
-            ("POSTGRESQL", "#60A5FA", "db"),
-            ("SQLALCHEMY", "#EF4444", "link"),
-            ("REST APIS", "#3FB950", "api"),
-            ("JWT AUTH", "#F472B6", "key"),
-        ],
-    ),
-    (
-        "AI & VECTOR SEARCH",
-        [
-            ("GOOGLE ADK", "#60A5FA", "spark"),
-            ("GEMINI", "#A78BFA", "spark"),
-            ("AZURE OPENAI", "#38BDF8", "cloud"),
-            ("QDRANT", "#F43F5E", "cube"),
-        ],
-    ),
-    (
-        "FRONTEND, CLOUD & TOOLS",
-        [
-            ("REACT", "#61DAFB", "atom"),
-            ("AZURE", "#38BDF8", "cloud"),
-            ("VERCEL", "#F0F6FC", "tri"),
-            ("GIT", "#F97316", "branch"),
-            ("POSTMAN", "#FB923C", "rocket"),
-        ],
-    ),
-]
-
-PIXEL_ICONS_8X8: dict[str, list[str]] = {
-    "python": [
-        "00111100",
-        "01101110",
-        "01111110",
-        "11110000",
-        "00001111",
-        "01111110",
-        "01110110",
-        "00111100",
-    ],
-    "db": [
-        "01111110",
-        "11111111",
-        "10000001",
-        "11111111",
-        "10000001",
-        "11111111",
-        "10000001",
-        "01111110",
-    ],
-    "js": [
-        "11111111",
-        "11111111",
-        "11111111",
-        "11010111",
-        "11010100",
-        "11010111",
-        "10110001",
-        "11111111",
-    ],
-    "code": [
-        "00100100",
-        "01000010",
-        "10001001",
-        "01001010",
-        "00110100",
-        "00100000",
-        "01000000",
-        "00000000",
-    ],
-    "grid": [
-        "11100111",
-        "11100111",
-        "11100111",
-        "00000000",
-        "11100111",
-        "11100111",
-        "11100111",
-        "00000000",
-    ],
-    "bolt": [
-        "00011100",
-        "00111000",
-        "01110000",
-        "11111110",
-        "00011100",
-        "00111000",
-        "01100000",
-        "10000000",
-    ],
-    "link": [
-        "00111100",
-        "01000010",
-        "01001100",
-        "00111100",
-        "00110010",
-        "01000010",
-        "00111100",
-        "00000000",
-    ],
-    "api": [
-        "00111100",
-        "01000010",
-        "10100101",
-        "10111101",
-        "10100101",
-        "01000010",
-        "00111100",
-        "00000000",
-    ],
-    "key": [
-        "01110000",
-        "10001000",
-        "10001000",
-        "01111111",
-        "00000101",
-        "00000100",
-        "00000000",
-        "00000000",
-    ],
-    "spark": [
-        "00011000",
-        "00011000",
-        "00111100",
-        "11111111",
-        "11111111",
-        "00111100",
-        "00011000",
-        "00011000",
-    ],
-    "cloud": [
-        "00011100",
-        "00111110",
-        "01111111",
-        "11111111",
-        "11111111",
-        "01111110",
-        "00000000",
-        "00000000",
-    ],
-    "cube": [
-        "00111100",
-        "01111110",
-        "11011011",
-        "11111111",
-        "11100111",
-        "11100111",
-        "01111110",
-        "00111100",
-    ],
-    "atom": [
-        "00100100",
-        "01011010",
-        "10000001",
-        "01011010",
-        "01011010",
-        "10000001",
-        "01011010",
-        "00100100",
-    ],
-    "tri": [
-        "00011000",
-        "00111100",
-        "00111100",
-        "01111110",
-        "01111110",
-        "11111111",
-        "11111111",
-        "00000000",
-    ],
-    "branch": [
-        "01100110",
-        "01100110",
-        "01100100",
-        "01111000",
-        "01100000",
-        "01100000",
-        "01100000",
-        "00000000",
-    ],
-    "rocket": [
-        "00011000",
-        "00111100",
-        "01100110",
-        "01111110",
-        "11111111",
-        "10111101",
-        "00100100",
-        "01000010",
-    ],
-    "github": [
-        "01100110",
-        "11111111",
-        "11111111",
-        "11011011",
-        "11111111",
-        "01111110",
-        "00111100",
-        "01100110",
-    ],
-    "linkedin": [
-        "11111111",
-        "10100001",
-        "10000001",
-        "10101111",
-        "10101001",
-        "10101001",
-        "10101001",
-        "11111111",
-    ],
-    "globe": [
-        "00111100",
-        "01011010",
-        "11111111",
-        "10011001",
-        "10011001",
-        "11111111",
-        "01011010",
-        "00111100",
-    ],
-    "doc": [
-        "01111100",
-        "01000110",
-        "01011010",
-        "01000010",
-        "01011110",
-        "01000010",
-        "01111110",
-        "00000000",
-    ],
-    "mail": [
-        "11111111",
-        "11000011",
-        "10100101",
-        "10011001",
-        "10000001",
-        "10000001",
-        "11111111",
-        "00000000",
-    ],
 }
 
 
@@ -540,18 +226,12 @@ def fetch_live_data(now_ist: dt.datetime) -> dict[str, Any]:
     return data
 
 
-def layout_pixel_chars(text: str, cx: float, y: float, px: int, align: str = "center") -> list[tuple[float, str, int]]:
+def layout_pixel_chars(text: str, cx: float, y: float, px: int) -> list[tuple[float, str, int]]:
     upper = text.upper()
     glyphs = [PIXEL_FONT.get(ch, PIXEL_FONT[" "]) for ch in upper]
     gap = 1
     total_cols = sum(len(g[0]) for g in glyphs) + gap * max(0, len(glyphs) - 1)
-    if align == "center":
-        start_x = cx - (total_cols * px) / 2
-    elif align == "left":
-        start_x = cx
-    else:
-        start_x = cx - total_cols * px
-
+    start_x = cx - (total_cols * px) / 2
     positions: list[tuple[float, str, int]] = []
     cur_col = 0
     for ch, g in zip(upper, glyphs):
@@ -559,71 +239,6 @@ def layout_pixel_chars(text: str, cx: float, y: float, px: int, align: str = "ce
         positions.append((start_x + cur_col * px, ch, w_cols))
         cur_col += w_cols + gap
     return positions
-
-
-def text_pixel_width(text: str, px: int = 2, font_map: dict[str, list[str]] | None = None) -> int:
-    fmap = font_map or PIXEL_FONT
-    upper = text.upper()
-    glyphs = [fmap.get(ch, fmap[" "]) for ch in upper]
-    total_cols = sum(len(g[0]) for g in glyphs) + max(0, len(glyphs) - 1)
-    return total_cols * px
-
-
-def render_pixel_text(
-    text: str,
-    x: float,
-    y: float,
-    px: int = 3,
-    color: str = "#1a1f2e",
-    align: str = "center",
-) -> str:
-    """Render static pixelated text using 5x7 bitmap rectangles."""
-    rects: list[str] = []
-    for char_x, ch, _ in layout_pixel_chars(text, x, y, px, align=align):
-        g = PIXEL_FONT.get(ch, PIXEL_FONT[" "])
-        for r_idx, row in enumerate(g):
-            for c_idx, bit in enumerate(row):
-                if bit == "1":
-                    rx = char_x + c_idx * px
-                    ry = y + r_idx * px
-                    rects.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{px}" height="{px}" fill="{color}" />')
-    return "\n    ".join(rects)
-
-
-def render_pixel_text_3x5(
-    text: str,
-    x: float,
-    y: float,
-    px: int = 2,
-    color: str = "#8b949e",
-) -> str:
-    """Render compact 3x5 pixel bitmap text left-aligned."""
-    upper = text.upper()
-    rects: list[str] = []
-    cur_col = 0
-    for ch in upper:
-        g = PIXEL_FONT_3X5.get(ch, PIXEL_FONT_3X5[" "])
-        w_cols = len(g[0])
-        for r_idx, row in enumerate(g):
-            for c_idx, bit in enumerate(row):
-                if bit == "1":
-                    rx = x + (cur_col + c_idx) * px
-                    ry = y + r_idx * px
-                    rects.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{px}" height="{px}" fill="{color}" />')
-        cur_col += w_cols + 1
-    return "\n    ".join(rects)
-
-
-def render_pixel_icon(icon_name: str, x: float, y: float, px: int = 2, color: str = "#f0f6fc") -> str:
-    grid = PIXEL_ICONS_8X8.get(icon_name, PIXEL_ICONS_8X8["code"])
-    rects: list[str] = []
-    for r_idx, row in enumerate(grid):
-        for c_idx, bit in enumerate(row):
-            if bit == "1":
-                rects.append(
-                    f'<rect x="{x + c_idx * px:.1f}" y="{y + r_idx * px:.1f}" width="{px}" height="{px}" fill="{color}" />'
-                )
-    return "".join(rects)
 
 
 def render_typing_marquee(cx: float, y: float, px: int = 3, color: str = "#1a1f2e") -> str:
@@ -634,8 +249,8 @@ def render_typing_marquee(cx: float, y: float, px: int = 3, color: str = "#1a1f2
     p1 = FULL_NAME.upper()
     p2 = ROLE_TITLE.upper()
 
-    pos1 = layout_pixel_chars(p1, cx, y, px, align="center")
-    pos2 = layout_pixel_chars(p2, cx, y, px, align="center")
+    pos1 = layout_pixel_chars(p1, cx, y, px)
+    pos2 = layout_pixel_chars(p2, cx, y, px)
 
     elements: list[str] = []
     cursor_times: list[str] = []
@@ -739,26 +354,31 @@ def render_pixel_studio(data: dict[str, Any], now_ist: dt.datetime) -> str:
                 f'</rect>'
             )
 
-    # Pixelated monitor commit lines (zero <text> elements!)
     commits = data["commits"][:8]
     log_lines = ["$ git log --oneline"] + commits
     all_lines = log_lines + log_lines
-    commit_pixels: list[str] = []
+    commit_texts: list[str] = []
     for idx, line in enumerate(all_lines):
-        y_pos = 140 + idx * 11
-        trimmed = line[:27]
+        y_pos = 148 + idx * 14
+        trimmed = line[:30] + ("..." if len(line) > 30 else "")
+        escaped = html.escape(trimmed)
         if trimmed.startswith("$ "):
-            commit_pixels.append(render_pixel_text(trimmed, x=360, y=y_pos, px=1, color="#e3b341", align="left"))
+            commit_texts.append(
+                f'<text x="360" y="{y_pos}" fill="#e3b341" font-family="\'SFMono-Regular\', Consolas, Menlo, monospace" font-size="9.5" font-weight="700">{escaped}</text>'
+            )
         elif ":" in trimmed:
             repo, rest = trimmed.split(":", 1)
-            prefix = f"{repo}:"
-            commit_pixels.append(render_pixel_text(prefix, x=360, y=y_pos, px=1, color="#79c0ff", align="left"))
-            rest_x = 360 + text_pixel_width(prefix, px=1) + 2
-            commit_pixels.append(render_pixel_text(rest, x=rest_x, y=y_pos, px=1, color="#c9d1d9", align="left"))
+            commit_texts.append(
+                f'<text x="360" y="{y_pos}" font-family="\'SFMono-Regular\', Consolas, Menlo, monospace" font-size="9">'
+                f'<tspan fill="#79c0ff">{html.escape(repo)}:</tspan>'
+                f'<tspan fill="#c9d1d9">{html.escape(rest)}</tspan></text>'
+            )
         else:
-            commit_pixels.append(render_pixel_text(trimmed, x=360, y=y_pos, px=1, color="#c9d1d9", align="left"))
+            commit_texts.append(
+                f'<text x="360" y="{y_pos}" fill="#c9d1d9" font-family="\'SFMono-Regular\', Consolas, Menlo, monospace" font-size="9">{escaped}</text>'
+            )
 
-    scroll_dist = len(log_lines) * 11
+    scroll_dist = len(log_lines) * 14
 
     books_svg: list[str] = []
     langs = data["languages"][:6]
@@ -783,9 +403,6 @@ def render_pixel_studio(data: dict[str, Any], now_ist: dt.datetime) -> str:
     hour_angle = ((now_ist.hour % 12) + now_ist.minute / 60.0) * 30
 
     marquee_typing = render_typing_marquee(cx=420, y=38, px=3, color="#1a1f2e")
-    cat_z_small = render_pixel_text("Z", x=662, y=296, px=1, color="#8b949e", align="left")
-    cat_z_big = render_pixel_text("Z", x=674, y=282, px=2, color="#8b949e", align="left")
-    corner_label = render_pixel_text("HYDERABAD · PIXEL STUDIO", x=824, y=364, px=1, color="#9ca3af", align="right")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" width="840" height="380" role="img" aria-label="{html.escape(FULL_NAME)} — {html.escape(ROLE_TITLE)}">
   <defs>
@@ -880,10 +497,10 @@ def render_pixel_studio(data: dict[str, Any], now_ist: dt.datetime) -> str:
     <rect x="354" y="132" width="176" height="96" fill="#0d1117" />
   </g>
 
-  <!-- Pixelated Monitor Terminal Commits -->
-  <g clip-path="url(#monitor-screen)" shape-rendering="crispEdges">
+  <!-- Monitor Terminal Commits -->
+  <g clip-path="url(#monitor-screen)">
     <g class="scroll-group">
-      {''.join(commit_pixels)}
+      {''.join(commit_texts)}
     </g>
   </g>
 
@@ -949,34 +566,25 @@ def render_pixel_studio(data: dict[str, Any], now_ist: dt.datetime) -> str:
     <rect x="694" y="324" width="6" height="8" fill="#b45309" />
     <rect x="712" y="334" width="18" height="6" fill="#d97706" />
     <rect x="726" y="328" width="6" height="6" fill="#f59e0b" />
-    <g>
+    <text x="662" y="306" fill="#8b949e" font-family="monospace" font-size="11" font-weight="700">z
       <animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.5s" repeatCount="indefinite" />
-      {cat_z_small}
-    </g>
-    <g>
+    </text>
+    <text x="674" y="294" fill="#8b949e" font-family="monospace" font-size="13" font-weight="700">Z
       <animate attributeName="opacity" values="0.9;0.2;0.9" dur="2.5s" repeatCount="indefinite" />
-      {cat_z_big}
-    </g>
+    </text>
   </g>
 
-  <g shape-rendering="crispEdges" opacity="0.6">
-    {corner_label}
-  </g>
+  <text x="826" y="368" text-anchor="end" fill="#9ca3af" opacity="0.55" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.5">Hyderabad · Pixel Studio</text>
 </svg>
 """
 
 
 def render_about_card(data: dict[str, Any]) -> str:
-    """Render > ABOUT card (no profile picture, 100% pixel text) and stats bar."""
+    """Render > ABOUT card (without profile image) and stats bar."""
     meta_line = (
         f"{LOCATION_LABEL} · {data['followers']} followers · "
-        f"{data['public_repos']} repos · {data['total_stars']} stars"
+        f"{data['public_repos']} repositories · ★ {data['total_stars']} stars"
     )
-    about_header = render_pixel_text("> ABOUT", x=28, y=22, px=2, color="#3fb950", align="left")
-    name_pixels = render_pixel_text(FULL_NAME, x=28, y=46, px=3, color="#f0f6fc", align="left")
-    line1_pixels = render_pixel_text(TAGLINE_1, x=28, y=82, px=2, color="#c9d1d9", align="left")
-    line2_pixels = render_pixel_text(TAGLINE_2, x=28, y=104, px=2, color="#c9d1d9", align="left")
-    meta_pixels = render_pixel_text(meta_line, x=28, y=130, px=2, color="#8b949e", align="left")
 
     stats = [
         (str(data["commits_count"]), "COMMITS", 36),
@@ -984,84 +592,32 @@ def render_about_card(data: dict[str, Any]) -> str:
         (str(data["total_stars"]), "STARS", 456),
         (f"{data['best_streak']}D", "BEST STREAK", 666),
     ]
-    stat_items = []
-    for val, label, x in stats:
-        val_pixels = render_pixel_text(val, x=x, y=198, px=3, color="#f0f6fc", align="left")
-        label_pixels = render_pixel_text(label, x=x, y=232, px=2, color="#8b949e", align="left")
-        stat_items.append(f"{val_pixels}\n    {label_pixels}")
+    stat_items = "\n  ".join(
+        f'<text x="{x}" y="218" fill="#f0f6fc" font-family="\'SFMono-Regular\', Consolas, Menlo, monospace" font-size="24" font-weight="700">{html.escape(val)}</text>\n'
+        f'  <text x="{x}" y="238" fill="#8b949e" font-family="\'SFMono-Regular\', Consolas, Menlo, monospace" font-size="11" letter-spacing="1.2">{html.escape(label)}</text>'
+        for val, label, x in stats
+    )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 268" width="840" height="268" role="img" aria-label="About {html.escape(FULL_NAME)} and GitHub Stats">
-  <rect x="1" y="1" width="838" height="162" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
-  <g shape-rendering="crispEdges">
-    {about_header}
-    {name_pixels}
-    {line1_pixels}
-    {line2_pixels}
-    {meta_pixels}
-  </g>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 264" width="840" height="264" role="img" aria-label="About {html.escape(FULL_NAME)} and GitHub Stats">
+  <!-- About Card (Full Width, No Profile Image) -->
+  <rect x="1" y="1" width="838" height="158" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
+  <text x="28" y="34" fill="#3fb950" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2">&gt; ABOUT</text>
+  <text x="28" y="66" fill="#f0f6fc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700">{html.escape(FULL_NAME)}</text>
+  <text x="28" y="92" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">{html.escape(TAGLINE_1)}</text>
+  <text x="28" y="111" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">{html.escape(TAGLINE_2)}</text>
+  <text x="28" y="138" fill="#8b949e" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5">{html.escape(meta_line)}</text>
 
-  <rect x="1" y="178" width="838" height="88" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
-  <g shape-rendering="crispEdges">
-    {''.join(stat_items)}
-  </g>
+  <!-- Stats Card -->
+  <rect x="1" y="176" width="838" height="86" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
+  {stat_items}
 </svg>
 """
 
 
-def render_skills_card() -> str:
-    """Render > SKILLS card with 100% pixelated labels and pixel icons."""
-    skills_header = render_pixel_text("> SKILLS", x=28, y=22, px=2, color="#3fb950", align="left")
-    parts: list[str] = []
-    row_y = 54
-    for cat_name, items in SKILL_CATEGORIES:
-        parts.append(render_pixel_text_3x5(cat_name, x=28, y=row_y, px=2, color="#8b949e"))
-        pill_y = row_y + 16
-        cur_x = 28
-        for label, icon_color, icon_name in items:
-            label_w = text_pixel_width(label, px=2)
-            pill_w = 8 + 16 + 8 + label_w + 10
-            parts.append(
-                f'<rect x="{cur_x}" y="{pill_y}" width="{pill_w}" height="30" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1" />'
-            )
-            parts.append(render_pixel_icon(icon_name, x=cur_x + 8, y=pill_y + 7, px=2, color=icon_color))
-            parts.append(render_pixel_text(label, x=cur_x + 32, y=pill_y + 8, px=2, color="#f0f6fc", align="left"))
-            cur_x += pill_w + 8
-        row_y += 66
-
-    total_h = row_y + 12
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 {total_h}" width="840" height="{total_h}" role="img" aria-label="Skills">
-  <rect x="1" y="1" width="838" height="{total_h - 2}" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
-  <g shape-rendering="crispEdges">
-    {skills_header}
-    {''.join(parts)}
-  </g>
-</svg>
-"""
-
-
-def render_connect_header() -> str:
-    connect_pixels = render_pixel_text("> CONNECT", x=2, y=9, px=2, color="#3fb950", align="left")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 34" width="840" height="34" role="img" aria-label="Connect">
-  <g shape-rendering="crispEdges">
-    {connect_pixels}
-  </g>
-  <line x1="122" y1="16" x2="838" y2="16" stroke="#222933" stroke-width="1.5" stroke-dasharray="4 4" />
-</svg>
-"""
-
-
-def render_link_tag(label: str, icon_name: str, accent: str) -> str:
-    label_w = text_pixel_width(label, px=2)
-    width = 12 + 16 + 10 + label_w + 14
-    height = 38
-    icon_svg = render_pixel_icon(icon_name, x=12, y=11, px=2, color=accent)
-    text_svg = render_pixel_text(label, x=38, y=12, px=2, color="#f0f6fc", align="left")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{html.escape(label)}">
-  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="8" fill="#11161d" stroke="#2a3340" stroke-width="1.2" />
-  <g shape-rendering="crispEdges">
-    {icon_svg}
-    {text_svg}
-  </g>
+def render_section_header(title: str, line_x1: int) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 34" width="840" height="34" role="img" aria-label="{html.escape(title)}">
+  <text x="2" y="23" fill="#3fb950" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="1.5">&gt; {html.escape(title)}</text>
+  <line x1="{line_x1}" y1="18" x2="838" y2="18" stroke="#222933" stroke-width="1.5" stroke-dasharray="4 4" />
 </svg>
 """
 
@@ -1080,8 +636,43 @@ def render_readme() -> str:
 <br />
 
 <div align="center">
-  <img src="./assets/skills-card.svg" alt="Skills" width="100%" />
+  <img src="./assets/skills-header.svg" alt="Skills" width="100%" />
 </div>
+
+<p align="left">
+  <b>Languages</b><br />
+  <img src="https://img.shields.io/badge/Python-11161D?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python" />
+  <img src="https://img.shields.io/badge/SQL-11161D?style=for-the-badge&logo=postgresql&logoColor=5EEAD4" alt="SQL" />
+  <img src="https://img.shields.io/badge/JavaScript-11161D?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/HTML5-11161D?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-11161D?style=for-the-badge&logo=css3&logoColor=1572B6" alt="CSS3" />
+</p>
+
+<p align="left">
+  <b>Backend &amp; Databases</b><br />
+  <img src="https://img.shields.io/badge/FastAPI-11161D?style=for-the-badge&logo=fastapi&logoColor=009688" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-11161D?style=for-the-badge&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-11161D?style=for-the-badge&logo=sqlalchemy&logoColor=D71F00" alt="SQLAlchemy" />
+  <img src="https://img.shields.io/badge/REST_APIs-11161D?style=for-the-badge&logo=fastapi&logoColor=3FB950" alt="REST APIs" />
+  <img src="https://img.shields.io/badge/JWT_Auth-11161D?style=for-the-badge&logo=jsonwebtokens&logoColor=FB015B" alt="JWT Auth" />
+</p>
+
+<p align="left">
+  <b>AI &amp; Vector Search</b><br />
+  <img src="https://img.shields.io/badge/Google_ADK-11161D?style=for-the-badge&logo=google&logoColor=4285F4" alt="Google ADK" />
+  <img src="https://img.shields.io/badge/Gemini-11161D?style=for-the-badge&logo=googlegemini&logoColor=8E75B2" alt="Gemini" />
+  <img src="https://img.shields.io/badge/Azure_OpenAI-11161D?style=for-the-badge&logo=microsoftazure&logoColor=0078D4" alt="Azure OpenAI" />
+  <img src="https://img.shields.io/badge/Qdrant-11161D?style=for-the-badge&logo=qdrant&logoColor=DC244C" alt="Qdrant" />
+</p>
+
+<p align="left">
+  <b>Frontend, Cloud &amp; Tools</b><br />
+  <img src="https://img.shields.io/badge/React-11161D?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Azure-11161D?style=for-the-badge&logo=microsoftazure&logoColor=0078D4" alt="Azure" />
+  <img src="https://img.shields.io/badge/Vercel-11161D?style=for-the-badge&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Git-11161D?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
+  <img src="https://img.shields.io/badge/Postman-11161D?style=for-the-badge&logo=postman&logoColor=FF6C37" alt="Postman" />
+</p>
 
 <br />
 
@@ -1090,11 +681,11 @@ def render_readme() -> str:
 </div>
 
 <p align="left">
-  <a href="https://github.com/{USERNAME}"><img src="./assets/link-github.svg" alt="GitHub" height="38" /></a>
-  <a href="https://www.linkedin.com/in/varun-sai-upputuri/"><img src="./assets/link-linkedin.svg" alt="LinkedIn" height="38" /></a>
-  <a href="https://varun-sai-upputuri-portfolio.vercel.app/"><img src="./assets/link-website.svg" alt="Website" height="38" /></a>
-  <a href="https://varun-sai-upputuri-portfolio.vercel.app/assets/Varun_Sai_Upputuri_Resume.pdf"><img src="./assets/link-resume.svg" alt="Resume" height="38" /></a>
-  <a href="mailto:varunsaiupputuri@gmail.com"><img src="./assets/link-email.svg" alt="Email" height="38" /></a>
+  <a href="https://github.com/{USERNAME}"><img src="https://img.shields.io/badge/GitHub-11161D?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub" /></a>
+  <a href="https://www.linkedin.com/in/varun-sai-upputuri/"><img src="https://img.shields.io/badge/LinkedIn-11161D?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn" /></a>
+  <a href="https://varun-sai-upputuri-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Website-11161D?style=for-the-badge&logo=googlechrome&logoColor=3FB950" alt="Website" /></a>
+  <a href="https://varun-sai-upputuri-portfolio.vercel.app/assets/Varun_Sai_Upputuri_Resume.pdf"><img src="https://img.shields.io/badge/Resume-11161D?style=for-the-badge&logo=readthedocs&logoColor=F59E0B" alt="Resume" /></a>
+  <a href="mailto:varunsaiupputuri@gmail.com"><img src="https://img.shields.io/badge/Email-11161D?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Email" /></a>
 </p>
 """
 
@@ -1106,21 +697,10 @@ def main() -> None:
 
     (ASSETS_DIR / "pixel-studio.svg").write_text(render_pixel_studio(data, now_ist), encoding="utf-8")
     (ASSETS_DIR / "about-card.svg").write_text(render_about_card(data), encoding="utf-8")
-    (ASSETS_DIR / "skills-card.svg").write_text(render_skills_card(), encoding="utf-8")
-    (ASSETS_DIR / "connect-header.svg").write_text(render_connect_header(), encoding="utf-8")
-
-    links = [
-        ("link-github.svg", "GITHUB", "github", "#F0F6FC"),
-        ("link-linkedin.svg", "LINKEDIN", "linkedin", "#38BDF8"),
-        ("link-website.svg", "WEBSITE", "globe", "#3FB950"),
-        ("link-resume.svg", "RESUME", "doc", "#F59E0B"),
-        ("link-email.svg", "EMAIL", "mail", "#A78BFA"),
-    ]
-    for fname, label, icon_name, accent in links:
-        (ASSETS_DIR / fname).write_text(render_link_tag(label, icon_name, accent), encoding="utf-8")
-
+    (ASSETS_DIR / "skills-header.svg").write_text(render_section_header("SKILLS", 118), encoding="utf-8")
+    (ASSETS_DIR / "connect-header.svg").write_text(render_section_header("CONNECT", 128), encoding="utf-8")
     (ROOT / "README.md").write_text(render_readme(), encoding="utf-8")
-    print(f"Generated README.md and pixel SVG assets in {ASSETS_DIR} (weather={data['weather']})")
+    print(f"Generated README.md and SVG assets in {ASSETS_DIR} (weather={data['weather']})")
 
 
 if __name__ == "__main__":
