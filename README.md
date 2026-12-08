@@ -23,18 +23,40 @@
 <br />
 
 <div align="center">
-  <img src="./assets/projects-header.svg" alt="Projects" width="100%" />
+  <img src="./assets/skills-header.svg" alt="Skills" width="100%" />
 </div>
 
-<p align="center">
-  <a href="https://github.com/varunsai-u/carepulse"><img src="./assets/project-1.svg" alt="carepulse" width="49%" /></a>
-  <a href="https://github.com/varunsai-u/crud-app"><img src="./assets/project-2.svg" alt="crud-app" width="49%" /></a><br />
-  <a href="https://github.com/varunsai-u/Feast-Flavour"><img src="./assets/project-3.svg" alt="Feast-Flavour" width="49%" /></a>
-  <a href="https://github.com/varunsai-u/landing-page"><img src="./assets/project-4.svg" alt="landing-page" width="49%" /></a>
+<p align="left">
+  <b>Languages</b><br />
+  <img src="https://img.shields.io/badge/Python-11161D?style=for-the-badge&logo=python&logoColor=FFD43B" alt="Python" />
+  <img src="https://img.shields.io/badge/SQL-11161D?style=for-the-badge&logo=postgresql&logoColor=5EEAD4" alt="SQL" />
+  <img src="https://img.shields.io/badge/JavaScript-11161D?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/HTML5-11161D?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-11161D?style=for-the-badge&logo=css3&logoColor=1572B6" alt="CSS3" />
 </p>
 
-<br />
+<p align="left">
+  <b>Backend &amp; Databases</b><br />
+  <img src="https://img.shields.io/badge/FastAPI-11161D?style=for-the-badge&logo=fastapi&logoColor=009688" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-11161D?style=for-the-badge&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-11161D?style=for-the-badge&logo=sqlalchemy&logoColor=D71F00" alt="SQLAlchemy" />
+  <img src="https://img.shields.io/badge/REST_APIs-11161D?style=for-the-badge&logo=fastapi&logoColor=3FB950" alt="REST APIs" />
+  <img src="https://img.shields.io/badge/JWT_Auth-11161D?style=for-the-badge&logo=jsonwebtokens&logoColor=FB015B" alt="JWT Auth" />
+</p>
 
-<div align="center">
-  <img src="./assets/activity-card.svg" alt="GitHub Activity and Streaks" width="100%" />
-</div>
+<p align="left">
+  <b>AI &amp; Vector Search</b><br />
+  <img src="https://img.shields.io/badge/Google_ADK-11161D?style=for-the-badge&logo=google&logoColor=4285F4" alt="Google ADK" />
+  <img src="https://img.shields.io/badge/Gemini-11161D?style=for-the-badge&logo=googlegemini&logoColor=8E75B2" alt="Gemini" />
+  <img src="https://img.shields.io/badge/Azure_OpenAI-11161D?style=for-the-badge&logo=microsoftazure&logoColor=0078D4" alt="Azure OpenAI" />
+  <img src="https://img.shields.io/badge/Qdrant-11161D?style=for-the-badge&logo=qdrant&logoColor=DC244C" alt="Qdrant" />
+</p>
+
+<p align="left">
+  <b>Frontend, Cloud &amp; Tools</b><br />
+  <img src="https://img.shields.io/badge/React-11161D?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Azure-11161D?style=for-the-badge&logo=microsoftazure&logoColor=0078D4" alt="Azure" />
+  <img src="https://img.shields.io/badge/Vercel-11161D?style=for-the-badge&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Git-11161D?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
+  <img src="https://img.shields.io/badge/Postman-11161D?style=for-the-badge&logo=postman&logoColor=FF6C37" alt="Postman" />
+</p>
