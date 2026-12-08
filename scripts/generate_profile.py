@@ -21,8 +21,11 @@ ASSETS_DIR = ROOT / "assets"
 USERNAME = os.environ.get("GITHUB_USERNAME", "varunsai-u")
 FULL_NAME = "Varun Sai Upputuri"
 ROLE_TITLE = "Full Stack Developer"
-TAGLINE_1 = "Python Full-Stack Developer | Python, FastAPI, PostgreSQL, JavaScript & React"
-TAGLINE_2 = "Building backend APIs, clean web UIs, and AI-powered applications."
+ABOUT_LINES = [
+    "Python Full-Stack Developer skilled in Python, FastAPI, HTML5, CSS3, JavaScript, and SQL.",
+    "Solved 250+ LeetCode problems in Python and builds backend APIs, PostgreSQL databases,",
+    "and responsive web applications.",
+]
 LOCATION_LABEL = "Hyderabad, India"
 HYD_LAT = 17.3850
 HYD_LON = 78.4867
@@ -56,6 +59,17 @@ PIXEL_FONT: dict[str, list[str]] = {
     "X": ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
     "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
     "Z": ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+    "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+    "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+    "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+    "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+    "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+    "6": ["01110", "10000", "10000", "11110", "10001", "10001", "01110"],
+    "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+    "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+    "9": ["01110", "10001", "10001", "01111", "00001", "00001", "01110"],
+    ">": ["10000", "01000", "00100", "00010", "00100", "01000", "10000"],
     " ": ["000", "000", "000", "000", "000", "000", "000"],
 }
 
@@ -226,12 +240,17 @@ def fetch_live_data(now_ist: dt.datetime) -> dict[str, Any]:
     return data
 
 
-def layout_pixel_chars(text: str, cx: float, y: float, px: int) -> list[tuple[float, str, int]]:
+def layout_pixel_chars(text: str, cx: float, y: float, px: int, align: str = "center") -> list[tuple[float, str, int]]:
     upper = text.upper()
     glyphs = [PIXEL_FONT.get(ch, PIXEL_FONT[" "]) for ch in upper]
     gap = 1
     total_cols = sum(len(g[0]) for g in glyphs) + gap * max(0, len(glyphs) - 1)
-    start_x = cx - (total_cols * px) / 2
+    if align == "center":
+        start_x = cx - (total_cols * px) / 2
+    elif align == "left":
+        start_x = cx
+    else:
+        start_x = cx - total_cols * px
     positions: list[tuple[float, str, int]] = []
     cur_col = 0
     for ch, g in zip(upper, glyphs):
@@ -239,6 +258,27 @@ def layout_pixel_chars(text: str, cx: float, y: float, px: int) -> list[tuple[fl
         positions.append((start_x + cur_col * px, ch, w_cols))
         cur_col += w_cols + gap
     return positions
+
+
+def render_pixel_text(
+    text: str,
+    x: float,
+    y: float,
+    px: int = 2,
+    color: str = "#3fb950",
+    align: str = "left",
+) -> str:
+    """Render static pixelated text using 5x7 bitmap rectangles."""
+    rects: list[str] = []
+    for char_x, ch, _ in layout_pixel_chars(text, x, y, px, align=align):
+        g = PIXEL_FONT.get(ch, PIXEL_FONT[" "])
+        for r_idx, row in enumerate(g):
+            for c_idx, bit in enumerate(row):
+                if bit == "1":
+                    rx = char_x + c_idx * px
+                    ry = y + r_idx * px
+                    rects.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{px}" height="{px}" fill="{color}" />')
+    return "\n    ".join(rects)
 
 
 def render_typing_marquee(cx: float, y: float, px: int = 3, color: str = "#1a1f2e") -> str:
@@ -580,44 +620,55 @@ def render_pixel_studio(data: dict[str, Any], now_ist: dt.datetime) -> str:
 
 
 def render_about_card(data: dict[str, Any]) -> str:
-    """Render > ABOUT card (without profile image) and stats bar."""
+    """Render > ABOUT card (pixelated heading, updated bio, pixelated stats section)."""
     meta_line = (
         f"{LOCATION_LABEL} · {data['followers']} followers · "
         f"{data['public_repos']} repositories · ★ {data['total_stars']} stars"
     )
+    about_header = render_pixel_text("> ABOUT", x=28, y=22, px=2, color="#3fb950", align="left")
+    about_texts = "\n  ".join(
+        f'<text x="28" y="{94 + i * 20}" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif" font-size="13.5">{html.escape(line)}</text>'
+        for i, line in enumerate(ABOUT_LINES)
+    )
 
     stats = [
         (str(data["commits_count"]), "COMMITS", 36),
-        (str(data["prs_count"]), "PULL REQS", 246),
+        (str(data["prs_count"]), "PULL REQUESTS", 246),
         (str(data["total_stars"]), "STARS", 456),
         (f"{data['best_streak']}D", "BEST STREAK", 666),
     ]
-    stat_items = "\n  ".join(
-        f'<text x="{x}" y="218" fill="#f0f6fc" font-family="\'SFMono-Regular\', Consolas, Menlo, monospace" font-size="24" font-weight="700">{html.escape(val)}</text>\n'
-        f'  <text x="{x}" y="238" fill="#8b949e" font-family="\'SFMono-Regular\', Consolas, Menlo, monospace" font-size="11" letter-spacing="1.2">{html.escape(label)}</text>'
-        for val, label, x in stats
-    )
+    stat_items = []
+    for val, label, x in stats:
+        val_pixels = render_pixel_text(val, x=x, y=214, px=3, color="#f0f6fc", align="left")
+        label_pixels = render_pixel_text(label, x=x, y=248, px=2, color="#8b949e", align="left")
+        stat_items.append(f"{val_pixels}\n    {label_pixels}")
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 264" width="840" height="264" role="img" aria-label="About {html.escape(FULL_NAME)} and GitHub Stats">
-  <!-- About Card (Full Width, No Profile Image) -->
-  <rect x="1" y="1" width="838" height="158" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
-  <text x="28" y="34" fill="#3fb950" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2">&gt; ABOUT</text>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 284" width="840" height="284" role="img" aria-label="About {html.escape(FULL_NAME)} and GitHub Stats">
+  <!-- About Card -->
+  <rect x="1" y="1" width="838" height="176" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
+  <g shape-rendering="crispEdges">
+    {about_header}
+  </g>
   <text x="28" y="66" fill="#f0f6fc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700">{html.escape(FULL_NAME)}</text>
-  <text x="28" y="92" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">{html.escape(TAGLINE_1)}</text>
-  <text x="28" y="111" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">{html.escape(TAGLINE_2)}</text>
-  <text x="28" y="138" fill="#8b949e" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5">{html.escape(meta_line)}</text>
+  {about_texts}
+  <text x="28" y="158" fill="#8b949e" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5">{html.escape(meta_line)}</text>
 
-  <!-- Stats Card -->
-  <rect x="1" y="176" width="838" height="86" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
-  {stat_items}
+  <!-- Pixelated Stats Card -->
+  <rect x="1" y="192" width="838" height="90" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
+  <g shape-rendering="crispEdges">
+    {''.join(stat_items)}
+  </g>
 </svg>
 """
 
 
 def render_section_header(title: str, line_x1: int) -> str:
+    header_pixels = render_pixel_text(f"> {title}", x=2, y=9, px=2, color="#3fb950", align="left")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 34" width="840" height="34" role="img" aria-label="{html.escape(title)}">
-  <text x="2" y="23" fill="#3fb950" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="1.5">&gt; {html.escape(title)}</text>
-  <line x1="{line_x1}" y1="18" x2="838" y2="18" stroke="#222933" stroke-width="1.5" stroke-dasharray="4 4" />
+  <g shape-rendering="crispEdges">
+    {header_pixels}
+  </g>
+  <line x1="{line_x1}" y1="16" x2="838" y2="16" stroke="#222933" stroke-width="1.5" stroke-dasharray="4 4" />
 </svg>
 """
 
@@ -697,8 +748,8 @@ def main() -> None:
 
     (ASSETS_DIR / "pixel-studio.svg").write_text(render_pixel_studio(data, now_ist), encoding="utf-8")
     (ASSETS_DIR / "about-card.svg").write_text(render_about_card(data), encoding="utf-8")
-    (ASSETS_DIR / "skills-header.svg").write_text(render_section_header("SKILLS", 118), encoding="utf-8")
-    (ASSETS_DIR / "connect-header.svg").write_text(render_section_header("CONNECT", 128), encoding="utf-8")
+    (ASSETS_DIR / "skills-header.svg").write_text(render_section_header("SKILLS", 110), encoding="utf-8")
+    (ASSETS_DIR / "connect-header.svg").write_text(render_section_header("CONNECT", 122), encoding="utf-8")
     (ROOT / "README.md").write_text(render_readme(), encoding="utf-8")
     print(f"Generated README.md and SVG assets in {ASSETS_DIR} (weather={data['weather']})")
 
