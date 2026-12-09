@@ -94,7 +94,7 @@
   <text x="28" y="92" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Python Full-Stack Developer skilled in Python, FastAPI, HTML5, CSS3, JavaScript, and SQL.</text>
   <text x="28" y="112" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Solved 250+ LeetCode problems in Python and builds backend APIs, PostgreSQL databases,</text>
   <text x="28" y="132" fill="#c9d1d9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">and responsive web applications.</text>
-  <text x="28" y="159" fill="#8b949e" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5">Hyderabad, India · 1 followers · 12 repositories · ★ 0 stars</text>
+  <text x="28" y="159" fill="#8b949e" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5">Hyderabad, India · 4 followers · 15 repositories · ★ 0 stars</text>
 
   <!-- Pixelated Stats Section -->
   <rect x="1" y="194" width="838" height="90" rx="10" fill="#11161d" stroke="#222933" stroke-width="1.2" />
@@ -114,25 +114,17 @@
     <rect x="38.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="41.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="44.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
+    <rect x="50.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="53.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="56.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="59.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="50.0" y="217.0" width="3" height="3" fill="#f0f6fc" />
+    <rect x="62.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="62.0" y="217.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="50.0" y="220.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="59.0" y="220.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="62.0" y="220.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="50.0" y="223.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="56.0" y="223.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="62.0" y="223.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="50.0" y="226.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="53.0" y="226.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="62.0" y="226.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="50.0" y="229.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="62.0" y="229.0" width="3" height="3" fill="#f0f6fc" />
+    <rect x="53.0" y="229.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="53.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="56.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="59.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="34.0" y="248.0" width="2" height="2" fill="#8b949e" />
     <rect x="36.0" y="248.0" width="2" height="2" fill="#8b949e" />
     <rect x="38.0" y="248.0" width="2" height="2" fill="#8b949e" />
@@ -238,21 +230,21 @@
     <rect x="104.0" y="260.0" width="2" height="2" fill="#8b949e" />
     <rect x="106.0" y="260.0" width="2" height="2" fill="#8b949e" />
     <rect x="108.0" y="260.0" width="2" height="2" fill="#8b949e" />
-    <rect x="110.0" y="260.0" width="2" height="2" fill="#8b949e" /><rect x="227.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
+    <rect x="110.0" y="260.0" width="2" height="2" fill="#8b949e" /><rect x="224.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
+    <rect x="227.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="230.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="233.0" y="214.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="224.0" y="217.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="236.0" y="217.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="236.0" y="220.0" width="3" height="3" fill="#f0f6fc" />
+    <rect x="227.0" y="223.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="230.0" y="223.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="233.0" y="223.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="227.0" y="226.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="224.0" y="229.0" width="3" height="3" fill="#f0f6fc" />
+    <rect x="236.0" y="226.0" width="3" height="3" fill="#f0f6fc" />
+    <rect x="236.0" y="229.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="224.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="227.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="230.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="233.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
-    <rect x="236.0" y="232.0" width="3" height="3" fill="#f0f6fc" />
     <rect x="224.0" y="248.0" width="2" height="2" fill="#8b949e" />
     <rect x="226.0" y="248.0" width="2" height="2" fill="#8b949e" />
     <rect x="228.0" y="248.0" width="2" height="2" fill="#8b949e" />
